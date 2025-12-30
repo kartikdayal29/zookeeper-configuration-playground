@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  zookeeper:
+    container_name: zookeeper
+    image: zookeeper
+    ports:
+      - "2181:2181"
+    restart: always
+  zoo-navigator:
+    container_name: zoo-navigator
+    image: elkozmon/zoonavigator
+    ports:
+      - "9000:9000"
+    environment:
+      - HTTP_PORT=9000
+    restart: unless-stopped
+    depends_on:
+      - zookeeper

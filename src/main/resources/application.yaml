@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: zookeeper-configuration-playground
+
+zookeeper:
+  connection-url: localhost:2181
+  session-timeout: 20000 # milli seconds
+  config-path: /app/config
+  servers-path: /app/servers
+
+server:
+  port: 9001
